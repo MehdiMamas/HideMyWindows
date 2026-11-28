@@ -10,9 +10,15 @@ on:
   workflow_dispatch:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
@@ -38,7 +44,7 @@ jobs:
         run: pnpm build
 
       - name: Test frontend
-        run: pnpm test
+        run: pnpm test --coverage
 
       - name: Build payload (x64)
         shell: bash
@@ -70,6 +76,20 @@ jobs:
             Write-Output "::error title=Windows native tests failed::$details"
           }
           exit $nativeTestExit
+
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-llvm-cov
+
+      - name: Rust coverage
+        # --lib only: the first_frame screen-capture tests are timing-sensitive under instrumentation
+        run: cargo llvm-cov --locked -p hmw-core --lib --lcov --output-path lcov.info -- --test-threads=1
+
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          fail_ci_if_error: false
+          files: coverage/lcov.info,lcov.info
 
       - name: Build ARM64 protection payload
         shell: pwsh

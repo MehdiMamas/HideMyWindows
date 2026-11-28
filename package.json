@@ -21,6 +21,7 @@
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^5",
     "@tauri-apps/cli": "^2",
+    "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^26.1.0",
     "svelte": "^5",
     "vite": "^6",
