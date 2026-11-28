@@ -28,3 +28,5 @@ Thumbs.db
 # Local worktrees and graphify output
 .worktrees/
 graphify-out/
+coverage/
+lcov.info

@@ -60,6 +60,9 @@ jobs:
   validate:
     needs: prepare
     uses: ./.github/workflows/check.yml
+    permissions:
+      contents: read
+      id-token: write
 
   build:
     needs: [prepare, validate]
