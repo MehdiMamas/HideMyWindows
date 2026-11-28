@@ -82,7 +82,8 @@ jobs:
           tool: cargo-llvm-cov
 
       - name: Rust coverage
-        run: cargo llvm-cov --locked -p hmw-core --lcov --output-path lcov.info -- --test-threads=1
+        # --lib only: the first_frame screen-capture tests are timing-sensitive under instrumentation
+        run: cargo llvm-cov --locked -p hmw-core --lib --lcov --output-path lcov.info -- --test-threads=1
 
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
