@@ -2,6 +2,8 @@ Hide your windows from screenshots, screen recordings and streaming software on 
 
 # 🪟 HideMyWindows
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MehdiMamas/HideMyWindows/badge)](https://scorecard.dev/viewer/?uri=github.com/MehdiMamas/HideMyWindows)
+
 > 🌐 Available in: [English](README.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Română](README.ro.md) | [Polski](README.pl.md)
 
 ![Banner](Assets/Banner.png)
