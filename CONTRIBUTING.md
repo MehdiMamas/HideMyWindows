@@ -30,6 +30,7 @@ are very welcome.
 ## Commit / PR
 
 - One logical change per PR, with a clear description.
+- New functionality must come with automated tests in the test suite.
 - Make sure `cargo build` (on Windows) and `pnpm build` succeed.
 - By contributing, you agree your work is licensed under the project's
   MIT + Commons Clause license.
