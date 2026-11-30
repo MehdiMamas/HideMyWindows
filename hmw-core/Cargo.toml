@@ -10,7 +10,7 @@ serde_json = { workspace = true }
 regex = { version = "1", default-features = false, features = ["std", "unicode-perl"] }
 
 [target.'cfg(windows)'.dependencies]
-png = "0.17"
+png = "0.18"
 
 [target.'cfg(windows)'.dependencies.windows]
 workspace = true
