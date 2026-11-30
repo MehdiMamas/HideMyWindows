@@ -1506,7 +1506,7 @@ dependencies = [
 name = "hmw-core"
 version = "2.3.4"
 dependencies = [
- "png 0.17.16",
+ "png 0.18.1",
  "regex",
  "serde",
  "serde_json",
