@@ -30,7 +30,7 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
       notes: ${{ steps.version.outputs.notes }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify release version
         id: version
         env:
@@ -79,7 +79,7 @@ jobs:
             target: aarch64-pc-windows-msvc
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v4
 
@@ -143,7 +143,7 @@ jobs:
     needs: [prepare, build]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Publish the complete release
         uses: actions/github-script@v7
         env:
