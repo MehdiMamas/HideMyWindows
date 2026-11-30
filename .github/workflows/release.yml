@@ -145,7 +145,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Publish the complete release
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
         with:
