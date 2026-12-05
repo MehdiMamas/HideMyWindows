@@ -121,7 +121,7 @@ jobs:
           cp target/i686-pc-windows-msvc/payload/hmw_payload.dll src-tauri/resources/hmw_payload_x86.dll
 
       - name: Build app + installer and publish release
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Minisign key from `pnpm tauri signer generate` (never commit the private key).
